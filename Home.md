@@ -1,8 +1,10 @@
 # Install the Preside extension (Static)
-1. Add extensions folder
-1. Install the submodule: git submodule add -b stable https://github.com/pixl8/preside-ext-multiselect.git static/extensions/preside-ext-multiselect
-1. Within Application.cfc, add this line sticker.addBundle( "/extensions/preside-ext-multiselect/assets", "/extensions/preside-ext-multiselect/assets" ); after the line sticker.addBundle( "/assets", "/assets" );
-1. Anywhere within .cfm file that uses multiple select field, define this at the top of the file: sticker.include( "ext-custom-chosen" );
+1. Add `extensions` folder if not already
+1. Install the submodule from project root: `git submodule add -b stable https://github.com/pixl8/preside-ext-multiselect.git static/extensions/preside-ext-multiselect`
+1. Within `Application.cfc`, add the following lines:
+1. * `this.mappings[ "/extensions" ] = ExpandPath( "/extensions" );`
+1. * `sticker.addBundle( "/extensions/preside-ext-multiselect/assets", "/extensions/preside-ext-multiselect/assets" );`
+1. Anywhere within `.cfm` file that uses multiple select field, define `sticker.include( "ext-custom-chosen" );` at the top of the file
 
 # Install the Preside extension (Web)
 1. Install and enable the extension
