@@ -25,3 +25,19 @@
 | ajax | /formcontrols/MultiSelect/refreshChildOptions/ | Ajax URL to post to |
 | extraClass | select-filter-by | Required for parent field. |
 | filterBy | Variable: FK within child DB object  | Required for child field. FK within the child DB object that links to the parent table |
+
+## Ajax type to search setup
+Useful for select with huge list of options to limit a fix number of result on load, and type to search to bring up further matching options
+### Sample usage for form field xml definition
+    <field name="field_custom" ... />
+    <field name="field_with_long_options" control="multiSelect" ...  ajaxMaxRows="10" ajaxTextSearch="1" ajaxSearchCustomFilter="..." ajaxSearchUrl="..." />
+    
+
+### Form attributes definition
+| Attribute name  | Value  | Usage  |
+|---|---|---|
+| control  | multiSelect  |  |
+| ajaxMaxRows | /formcontrols/MultiSelect/refreshChildOptions/ | Max rows of options to be loaded (pre-selected values are not counted in this number) |
+| ajaxTextSearch | 1 | Flag control to use Ajax text search |
+| ajaxSearchCustomFilter | field_custom | Additional form control ID for type-to-search custom filtering (other than filterChildId / filterBy relationship). Could be a comma-separated list |
+| ajaxSearchUrl | | Custom type-to-search post URL - to be used together with ajaxSearchCustomFilter. If not specified, the default value is /formcontrols/MultiSelect/getObjectRecordsForAjaxSelectControl/ |
