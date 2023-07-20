@@ -26,8 +26,8 @@
 | extraClass | select-filter-by | Required for parent field. |
 | filterBy | Variable: FK within child DB object  | Required for child field. FK within the child DB object that links to the parent table |
 
-## Ajax type to search setup
-Useful for select with huge list of options to limit a fix number of result on load, and type to search to bring up further matching options
+## Ajax type-to-search setup
+Useful for select with huge list of options to limit a fix number of result on load, and type-to-search to bring up further matching options
 ### Sample usage for form field xml definition
     <field name="field_custom" ... />
     <field name="field_with_long_options" control="multiSelect" ...  ajaxMaxRows="10" ajaxTextSearch="1" ajaxSearchCustomFilter="..." ajaxSearchUrl="..." />
